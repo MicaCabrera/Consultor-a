@@ -242,7 +242,7 @@ export function Nav() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: reduce ? 0 : 0.5, ease: [0.76, 0, 0.24, 1] }}
             className="fixed inset-0 z-[80] flex flex-col bg-bg-dark text-fg-dark"
           >
             <div className="flex items-center justify-between px-6 py-5 md:px-10">
@@ -266,7 +266,7 @@ export function Nav() {
                   href={item.href}
                   data-cursor="link"
                   onClick={() => setOpen(false)}
-                  initial={{ y: 40, opacity: 0 }}
+                  initial={reduce ? false : { y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ delay: 0.15 + i * 0.06, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
                   className="group flex items-baseline gap-3 text-[clamp(2rem,10.5vw,3rem)] font-medium leading-[1.1] tracking-tight md:gap-4 md:text-7xl"

@@ -12,7 +12,7 @@ export const HERO_CLASS =
 
 export function Hero() {
   return (
-    <Section id="inicio" theme="dark" className={HERO_CLASS}>
+    <Section theme="dark" className={HERO_CLASS}>
       <HeroVideo />
       <HeroContent />
     </Section>

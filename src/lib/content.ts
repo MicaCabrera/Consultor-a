@@ -6,4 +6,4 @@
  */
 import { es } from "./i18n/es";
 
-export const { nav, hero, intro, specialties, consulting, audience, process, about, finalCta, footer } = es;
+export const { nav, hero, intro, specialties, consulting, audience, process, finalCta, footer } = es;

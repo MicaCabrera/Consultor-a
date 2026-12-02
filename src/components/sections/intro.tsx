@@ -177,6 +177,8 @@ function Photo({ className, sizes }: { className?: string; sizes: string }) {
       sizes={sizes}
       // In view right behind the hero on load, so don't wait for lazy loading.
       loading="eager"
+      // ...but after the hero's poster, the first image on screen.
+      fetchPriority="low"
       className={cn("object-cover object-[50%_35%] grayscale", className)}
     />
   );

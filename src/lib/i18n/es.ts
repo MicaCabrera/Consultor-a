@@ -141,19 +141,6 @@ export const es = {
     ],
   },
 
-  about: {
-    eyebrow: "Sobre César",
-    heading: "Experiencia, visión y conocimiento tecnológico al servicio de los negocios.",
-    paragraphs: [
-      "La innovación requiere algo más que conocer herramientas: necesita comprender los desafíos de las organizaciones, evaluar oportunidades y tomar decisiones con perspectiva.",
-      "A lo largo de mi trayectoria trabajé en proyectos vinculados con tecnología, inteligencia artificial, innovación y desarrollo de negocios.",
-      "Mi objetivo es acercar ese conocimiento a quienes necesitan tomar decisiones, impulsar proyectos y prepararse para los cambios que están transformando el mundo empresarial.",
-    ],
-    cta: "Ver trayectoria profesional",
-    placeholder:
-      "Esta sección deberá completarse con su biografía validada, experiencia, cargos, organizaciones y proyectos destacados.",
-  },
-
   finalCta: {
     heading: "Las oportunidades aparecen cuando sabés dónde mirar.",
     description:
@@ -193,6 +180,9 @@ export const es = {
     playVideo: "Reproducir el video de fondo",
     openChat: "Abrir chat",
     openChatTitle: "Abrir chat con Avi, asistente virtual",
+    errorTitle: "Algo no salió bien",
+    errorText: "Probá de nuevo en un momento.",
+    retry: "Reintentar",
   },
 
   /** Page metadata. */

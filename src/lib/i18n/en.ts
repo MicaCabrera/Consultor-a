@@ -144,19 +144,6 @@ export const en: Content = {
     ],
   },
 
-  about: {
-    eyebrow: "About César",
-    heading: "Experience, vision and technological know-how at the service of business.",
-    paragraphs: [
-      "Innovation takes more than knowing the tools: it means understanding the challenges organisations face, assessing opportunities and making decisions with perspective.",
-      "Throughout my career I have worked on projects related to technology, artificial intelligence, innovation and business development.",
-      "My aim is to bring that knowledge to those who need to make decisions, drive projects and prepare for the changes transforming the business world.",
-    ],
-    cta: "See professional background",
-    placeholder:
-      "This section is to be completed with his validated biography, experience, positions, organisations and key projects.",
-  },
-
   finalCta: {
     heading: "Opportunities appear when you know where to look.",
     description:
@@ -195,6 +182,9 @@ export const en: Content = {
     playVideo: "Play the background video",
     openChat: "Open chat",
     openChatTitle: "Open chat with Avi, virtual assistant",
+    errorTitle: "Something went wrong",
+    errorText: "Please try again in a moment.",
+    retry: "Try again",
   },
 
   meta: {

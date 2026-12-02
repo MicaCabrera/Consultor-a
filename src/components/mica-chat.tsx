@@ -193,7 +193,7 @@ export function MicaChat({ initialOpen = false }: { initialOpen?: boolean }) {
             )}
           >
             {/* Header */}
-            <div className="flex items-center gap-3 bg-white/[0.04] px-5 py-4">
+            <div className="flex items-center gap-3 bg-white/[0.04] px-5 py-4 max-[359px]:gap-1 max-[359px]:px-3">
               <div className="min-w-0 flex-1 leading-tight">
                 <p className="font-semibold">Avi</p>
                 <p className="flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-dark">
@@ -274,7 +274,7 @@ export function MicaChat({ initialOpen = false }: { initialOpen?: boolean }) {
               className="flex items-center gap-2 bg-white/[0.04] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             >
               <label className="sr-only" htmlFor={`${panelId}-input`}>
-                Escribí tu mensaje
+                {ui.placeholder}
               </label>
               <input
                 id={`${panelId}-input`}
@@ -284,7 +284,7 @@ export function MicaChat({ initialOpen = false }: { initialOpen?: boolean }) {
                 placeholder={ui.placeholder}
                 autoComplete="off"
                 maxLength={500}
-                className="min-w-0 flex-1 bg-white/[0.06] px-4 py-3 text-base text-fg-dark placeholder:text-muted-dark focus:bg-white/[0.09] focus:outline-none sm:text-sm"
+                className="min-w-0 flex-1 bg-white/[0.06] px-4 py-3 text-base text-fg-dark placeholder:text-muted-dark focus:bg-white/[0.09] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:text-sm"
               />
               <button
                 type="submit"

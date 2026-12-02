@@ -4,7 +4,8 @@ import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /**
  * JSON-LD for search engines and AI assistants: who César is (Person), the
- * consulting service (ProfessionalService, with the specialties as services
+ * consulting service (Organization rather than a
+ * local business, as it has no premises; with the specialties as services
  * and the session as an offer) and the website. Built only from the site's
  * own content, so it always matches what the page says.
  *
@@ -32,7 +33,7 @@ export function StructuredData({ locale }: { locale: Locale }) {
       knowsAbout: specialties.items.map((item) => item.title),
     },
     {
-      "@type": "ProfessionalService",
+      "@type": "Organization",
       "@id": service,
       name: `${footer.name} — ${meta.serviceName}`,
       url: SITE_URL,
@@ -41,7 +42,6 @@ export function StructuredData({ locale }: { locale: Locale }) {
       email: footer.email,
       telephone: `+${WHATSAPP_NUMBER}`,
       areaServed: "Worldwide",
-      availableLanguage: ["es", "en"],
       sameAs: footer.social.map((s) => s.href),
       contactPoint: {
         "@type": "ContactPoint",

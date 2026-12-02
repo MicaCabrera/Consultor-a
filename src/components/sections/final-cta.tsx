@@ -66,9 +66,10 @@ export function FinalCta({ locale }: { locale: Locale }) {
         </Reveal>
       </div>
 
-      {/* Legal bar: smaller and dimmer than the rest. Extra bottom room on
-          phones so the floating chat button never covers it. */}
-      <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 pt-6 pb-24 text-center text-xs text-muted md:flex-row md:items-end md:justify-between md:gap-8 md:pb-8 md:text-left">
+      {/* Legal bar: smaller and dimmer than the rest. Extra room at the bottom
+          on phones, and at the right on tablets and laptops, so the floating
+          chat button never covers it. */}
+      <footer className="mx-auto flex w-full max-w-6xl flex-col items-center gap-3 pt-6 pb-24 text-center text-xs text-muted md:flex-row md:items-end md:justify-between md:gap-8 md:pr-20 md:pb-8 md:text-left min-[1400px]:pr-0">
         <div className="flex flex-col gap-1">
           <p>
             <span className="mr-[0.3em] text-accent">⊹</span>
@@ -76,7 +77,7 @@ export function FinalCta({ locale }: { locale: Locale }) {
           </p>
           <p>{footer.copyright}</p>
         </div>
-        <nav aria-label={ui.footerNav} className="flex flex-wrap justify-center gap-x-6 gap-y-1 md:justify-end">
+        <nav aria-label={ui.footerNav} className="flex flex-wrap justify-center gap-x-6 gap-y-3 md:justify-end">
           {footer.links.map((link) => (
             <UnderlineLink key={link.href} href={link.href}>
               {link.label}

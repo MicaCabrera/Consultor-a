@@ -187,7 +187,7 @@ export const STEPS_EN: Record<StepId, Step> = {
 };
 
 const KEYWORDS_EN: [RegExp, StepId][] = [
-  [/\b(price|prices|cost|costs|how much|fee|fees|rate|usd|dollars)\b/, "precio"],
+  [/\b(price|prices|cost|costs|how much(?! time)|fee|fees|rate|usd|dollars)\b/, "precio"],
   [/\b(book|booking|hire|hiring)\b/, "faqContratar"],
   [/\b(long|length|duration|how much time)\b/, "faqDuracion"],
   [/\b(whatsapp|human|person|contact|phone)\b/, "humano"],

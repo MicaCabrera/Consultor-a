@@ -258,7 +258,8 @@ export const STEPS: Record<StepId, Step> = {
  * else gets the fallback (WhatsApp); Avi never improvises an answer.
  */
 const KEYWORDS: [RegExp, StepId][] = [
-  [/\b(precio|precios|cuesta|cuestan|costo|costos|cuanto sale|valor|tarifa|usd|dolares)\b/, "precio"],
+  [/\b(precio|precios|cuesta|cuestan|costo|costos|cuanto sale|que valor|cual es el valor|valor de la (?:consultoria|sesion|hora)|valor en pesos|valores|tarifa|usd|dolares)\b/, "precio"],
+  [/^\W*(el )?valor\W*$/, "precio"],
   [/\b(contratar|contrato|contratacion)\b/, "faqContratar"],
   [/\b(dura|duracion|cuanto tiempo)\b/, "faqDuracion"],
   [/\b(whatsapp|humano|persona|contacto|contactar|telefono)\b/, "humano"],
