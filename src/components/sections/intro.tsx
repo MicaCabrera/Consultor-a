@@ -39,12 +39,11 @@ import { cn } from "@/lib/utils";
  * left half while the text block comes in from the right into the right half. The pin releases once the text is in place, so from
  * then on both simply scroll away with the page. See WIDE below.
  *
- * Cover: once that ends (the photo gone on narrow screens, the text landed on
- * wide ones), the last screen stays still while «Especialidades» rises over
- * it at scroll speed. The pinned part gets one extra screen of room that
- * overflows the section, and the section clips it (see .intro-cover in
- * globals.css), so nothing shows through «Especialidades», which is
- * see-through. The page height doesn't change.
+ * Cover (wide only): once the text has landed, the last screen stays still
+ * while «Especialidades» rises over it at scroll speed. The pinned part gets
+ * one extra screen of room that overflows the section, and the section clips
+ * it (see .intro-cover in globals.css), so nothing shows through
+ * «Especialidades», which is see-through. The page height doesn't change.
  */
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -114,7 +113,7 @@ function Title({ animate }: { animate: boolean }) {
 function StatementText() {
   const { intro } = useContent();
   return (
-    <div className="flex max-w-xl flex-col gap-5 text-base leading-relaxed text-fg md:gap-6 md:text-lg">
+    <div className="flex max-w-xl flex-col gap-5 font-text text-base leading-relaxed text-fg md:gap-6 md:text-lg">
       {intro.paragraphs.map((paragraph, i) => (
         <p key={i}>{paragraph}</p>
       ))}
@@ -122,35 +121,20 @@ function StatementText() {
   );
 }
 
-/** Below 1024px: the text in normal flow under the photo, as before. */
+/**
+ * Below 1024px: the text in normal flow under the photo. It rises with the
+ * photo, stays on view at the end of the pinned track (where the swipe stops)
+ * and then scrolls away with the page, «Especialidades» right behind it.
+ */
 function Statement() {
-  // Its own height, so it can stick with its bottom on the bottom of the
-  // screen (CSS alone can't place a sticky element by its bottom edge here).
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const ro = new ResizeObserver(() => el.style.setProperty("--statement-h", `${el.offsetHeight}px`));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
-
   return (
-    // One screen taller than what it adds to the page (clipped by the
-    // section), so the block has room to stay put while it is covered.
-    <div className="intro-cover-extend-auto">
-      {/* Pulled up into the end of the pinned track, which otherwise leaves a
-          tall empty gap below the photo on its way out. Left-aligned on the
-          same column as the rest of the site (max-w-6xl). */}
-      <div
-        ref={ref}
-        className="intro-statement relative mx-auto -mt-[48svh] max-w-6xl md:-mt-[55svh] px-6 pb-28 text-left md:px-10 md:pb-40"
-      >
-        <div className="max-w-3xl">
-          <StatementText />
-        </div>
+    // Pulled up into the end of the pinned track, which otherwise leaves a
+    // tall empty gap below the photo on its way out. Left-aligned on the same
+    // column as the rest of the site (max-w-6xl).
+    <div className="relative mx-auto -mt-[48svh] max-w-6xl px-6 pb-28 text-left md:-mt-[55svh] md:px-10 md:pb-40">
+      <div className="max-w-3xl">
+        <StatementText />
       </div>
-      <div aria-hidden className="intro-cover-spacer" />
     </div>
   );
 }

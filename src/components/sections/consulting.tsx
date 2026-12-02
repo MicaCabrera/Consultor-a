@@ -21,7 +21,7 @@ export function Consulting({ locale }: { locale: Locale }) {
   const price = splitPrice(consulting.price);
 
   return (
-    <Section id="consultoria" theme="light" className="px-6 py-28 md:px-10 md:py-36">
+    <Section id="consultoria" theme="light" className="full-screen px-6 py-28 md:px-10 md:py-36">
       <div className="mx-auto max-w-6xl">
         <FadeHeading
           as="h2"
@@ -33,7 +33,7 @@ export function Consulting({ locale }: { locale: Locale }) {
             number lines up with the last line of the description. */}
         <div className="mt-8 flex flex-col gap-12 lg:flex-row lg:items-end lg:gap-28 xl:gap-36">
           <Reveal className="max-w-xl">
-            <p className="text-base leading-relaxed text-muted md:text-lg">{consulting.description}</p>
+            <p className="font-text text-base leading-relaxed text-muted md:text-lg">{consulting.description}</p>
           </Reveal>
 
           <Reveal delay={0.15} className="shrink-0">

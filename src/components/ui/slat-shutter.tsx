@@ -158,7 +158,12 @@ export function SlatShutter({
     const ready = () => setSlatsReady(true);
     if (window.scrollY > 0) ready();
     window.addEventListener("scroll", ready, { once: true, passive: true });
-    return () => window.removeEventListener("scroll", ready);
+    // Touch: as soon as the finger lands, before the drag starts moving them.
+    window.addEventListener("touchstart", ready, { once: true, passive: true });
+    return () => {
+      window.removeEventListener("scroll", ready);
+      window.removeEventListener("touchstart", ready);
+    };
   }, [slatsReady]);
   useMotionValueEvent(progress, "change", (p) => {
     setPhase(p < SLATS_START ? "cover" : p > SLATS_DONE ? "done" : "moving");

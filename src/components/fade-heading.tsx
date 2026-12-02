@@ -29,6 +29,11 @@ const EASE = [0.65, 0.05, 0, 1] as const;
 const DURATION = 1.1;
 const LINE_STAGGER = 0.12;
 
+// With an onUpdate, framer-motion (14.14) animates the words on the main
+// thread. Without it, it hands their transforms to the compositor, and the
+// first word of the page's title was left hidden, its animation never ending.
+const onMainThread = () => {};
+
 export function FadeHeading({
   lines,
   fadedWords = 0,
@@ -52,13 +57,12 @@ export function FadeHeading({
   const ref = useRef<HTMLHeadingElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.35, margin: "0px 0px -8% 0px" });
   const reduce = useSafeReducedMotion();
-  // Behind a curtain (CurtainReveal), also wait until it is really uncovered.
+  // Behind a curtain (ClipReveal), also wait until it is really uncovered.
   const uncovered = useUncovered(ref, 0.35);
-  const show = reduce || trigger !== "view" || (inView && uncovered);
-
   // Line index of each word, measured after layout (and again on resize, as
   // long as the reveal hasn't played yet).
   const [lineOf, setLineOf] = useState<number[]>([]);
+  const show = reduce || trigger !== "view" || (inView && uncovered);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
@@ -118,6 +122,7 @@ export function FadeHeading({
                   <motion.span
                     initial={reduce ? false : { y: "115%" }}
                     animate={show ? { y: "0%" } : { y: "115%" }}
+                    onUpdate={onMainThread}
                     transition={{ duration: DURATION, ease: EASE, delay: delay + line * LINE_STAGGER }}
                     className={cn(isFaded && "is-faded")}
                   >

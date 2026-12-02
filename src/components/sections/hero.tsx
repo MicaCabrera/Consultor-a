@@ -46,7 +46,7 @@ export function HeroContent({ copy = false }: { copy?: boolean }) {
 
           {copy ? (
             <>
-              <p className="mt-8 max-w-xl text-left text-base text-muted md:text-lg">{hero.description}</p>
+              <p className="mt-8 max-w-xl text-left font-text text-base text-muted md:text-lg">{hero.description}</p>
               <div className="mt-10 flex flex-col items-start gap-4">
                 <Button href="#consultoria">{hero.cta}</Button>
               </div>
@@ -56,7 +56,7 @@ export function HeroContent({ copy = false }: { copy?: boolean }) {
               {/* Same fade-up as before, in CSS (.hero-rise): it starts with the
                   first paint instead of waiting for the page script. */}
               <p
-                className="hero-rise mt-8 max-w-xl text-left text-base text-muted md:text-lg"
+                className="hero-rise mt-8 max-w-xl text-left font-text text-base text-muted md:text-lg"
                 style={{ animationDelay: "0.7s" }}
               >
                 {hero.description}

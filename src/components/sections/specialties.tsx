@@ -102,7 +102,7 @@ function Card({
         </h3>
       </div>
 
-      <p className="mt-[34px] max-w-[34em] text-[15px] leading-6 text-muted">
+      <p className="mt-[34px] max-w-[34em] font-text text-[15px] leading-6 text-muted">
         {item.description}
       </p>
     </motion.article>
@@ -150,7 +150,7 @@ export function Specialties() {
             className="text-4xl md:text-5xl"
           />
           <Reveal delay={0.2}>
-            <p className="mt-6 max-w-xl text-base text-muted md:text-lg">
+            <p className="mt-6 max-w-xl font-text text-base text-muted md:text-lg">
               {specialties.description}
             </p>
           </Reveal>

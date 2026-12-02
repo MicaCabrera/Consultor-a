@@ -7,7 +7,7 @@ import { Audience } from "@/components/sections/audience";
 import { Process } from "@/components/sections/process";
 import { FinalCta } from "@/components/sections/final-cta";
 import { MistBackground } from "@/components/mist-background";
-import { ClipReveal, CurtainReveal } from "@/components/curtain-reveal";
+import { ClipReveal } from "@/components/curtain-reveal";
 import type { Locale } from "@/lib/i18n";
 import { SwipeTransitions } from "@/components/swipe-transitions";
 
@@ -29,8 +29,8 @@ export function Home({ locale }: { locale: Locale }) {
         <div id="inicio" aria-hidden />
         <HeroShutter />
         <Specialties />
-        {/* «Consultoría» scrolls away and uncovers «¿Para quién es?» behind it */}
-        <CurtainReveal cover={<Consulting locale={locale} />} revealed={<Audience locale={locale} />} />
+        <Consulting locale={locale} />
+        <Audience locale={locale} />
         {/* «¿Para quién es?» (see-through) scrolls away and uncovers «Cómo funciona» */}
         <ClipReveal anchorId="como-funciona" revealed={<Process locale={locale} id={null} />} />
         <FinalCta locale={locale} />

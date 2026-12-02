@@ -19,7 +19,7 @@ export function Reveal({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px -10% 0px" });
-  // Behind a curtain (CurtainReveal), also wait until it is really uncovered.
+  // Behind a curtain (ClipReveal), also wait until it is really uncovered.
   const uncovered = useUncovered(ref, 0.1);
   // Reduced motion: shown in place, with no entrance.
   const reduce = useSafeReducedMotion();

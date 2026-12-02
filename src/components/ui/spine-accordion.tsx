@@ -26,6 +26,21 @@ export interface SpineAccordionProps
 
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
+// Below 1024px the panels stack: opening one folds the one above, which can
+// pull it up under the header (browsers without scroll anchoring, like Safari).
+// Once the fold ends, bring it back on view, unless the visitor is scrolling.
+const HEADER = 72;
+function keepOnView(el: HTMLElement) {
+  if (!window.matchMedia("(max-width: 1023.98px)").matches) return;
+  const cancel = () => window.clearTimeout(id);
+  const id = window.setTimeout(() => {
+    window.removeEventListener("touchstart", cancel);
+    const { top } = el.getBoundingClientRect();
+    if (top < HEADER) window.scrollBy({ top: top - HEADER - 16 });
+  }, 750);
+  window.addEventListener("touchstart", cancel, { once: true, passive: true });
+}
+
 export function SpineAccordion({
   items,
   index,
@@ -63,7 +78,10 @@ export function SpineAccordion({
               type="button"
               data-cursor="link"
               aria-expanded={isOpen}
-              onClick={() => select(i)}
+              onClick={(event) => {
+                select(i);
+                keepOnView(event.currentTarget);
+              }}
               onFocus={() => select(i)}
               onPointerEnter={(event) => {
                 if (event.pointerType === "mouse") select(i);
@@ -142,7 +160,7 @@ export function SpineAccordion({
                   </span>
                 </span>
                 <span className="block max-w-xl">
-                  <span className="block text-base leading-relaxed @3xl:text-2xl @3xl:leading-snug">
+                  <span className="block font-text text-base leading-relaxed @3xl:text-2xl @3xl:leading-snug">
                     {item.description}
                   </span>
                   {item.meta ? (

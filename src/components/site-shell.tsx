@@ -1,4 +1,4 @@
-import { dmSans } from "@/app/fonts";
+import { dmSans, gentium } from "@/app/fonts";
 import { Cursor } from "@/components/cursor";
 import { RollTextController } from "@/components/roll-text-controller";
 import { ChatLauncher } from "@/components/chat-launcher";
@@ -14,7 +14,7 @@ import { LOCALE_LANG, type Locale } from "@/lib/i18n";
  */
 export function SiteShell({ locale, children }: { locale: Locale; children: React.ReactNode }) {
   return (
-    <html lang={LOCALE_LANG[locale]} className={`${dmSans.variable} h-full antialiased`}>
+    <html lang={LOCALE_LANG[locale]} className={`${dmSans.variable} ${gentium.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-bg-dark text-fg-dark">
         <LocaleProvider locale={locale}>
           {/* Keyboard users: first Tab stop, jumps past the menu to the content */}

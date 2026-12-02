@@ -119,7 +119,7 @@ function Step({
           </h3>
         </MaskReveal>
         <MaskReveal show={active} delay={0.12} className="mt-2.5">
-          <p className="text-sm leading-[1.5] text-muted">{step.description}</p>
+          <p className="font-text text-sm leading-[1.5] text-muted">{step.description}</p>
         </MaskReveal>
       </div>
     </li>

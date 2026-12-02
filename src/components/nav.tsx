@@ -43,18 +43,36 @@ function LanguageSwitch({ label }: { label: string }) {
   );
 }
 
+/** The menu link of the section on screen, or null when it isn't in the menu. */
+function currentSection(hrefs: string[]) {
+  const line = window.innerHeight * 0.4;
+  const passed = (id: string) => {
+    const el = document.getElementById(id);
+    return el !== null && el.getBoundingClientRect().top <= line;
+  };
+  // «Contacto» closes the page but has no link in the menu.
+  if (passed("contacto")) return null;
+  return hrefs.findLast((href) => passed(href.slice(1))) ?? null;
+}
+
 export function Nav() {
   const { nav, footer, ui } = useContent();
   const [open, setOpen] = useState(false);
   // Inline menu of wide screens (≥1024px), unfolding to the left of MENÚ.
   const [inlineOpen, setInlineOpen] = useState(false);
   const reduce = useSafeReducedMotion();
+  // Full-screen menu: the link of the section on screen, read as it opens.
+  const [active, setActive] = useState<string | null>(null);
+  const openOverlay = () => {
+    setActive(currentSection(nav.map((item) => item.href)));
+    setOpen(true);
+  };
 
   // MENÚ: the links fit in one row only on wide screens; below that, the
   // full-screen menu.
   const onMenu = () => {
     if (window.matchMedia("(min-width: 1024px)").matches) setInlineOpen((v) => !v);
-    else setOpen(true);
+    else openOverlay();
   };
 
   // Inline menu: Esc closes it; it also closes if the screen gets narrower.
@@ -191,7 +209,7 @@ export function Nav() {
           <button
             type="button"
             data-cursor="link"
-            onClick={() => setOpen(true)}
+            onClick={openOverlay}
             className="relative z-50 -mr-2 flex h-11 w-11 flex-col items-center justify-center gap-[5px] md:hidden"
             aria-label={ui.openMenu}
             aria-expanded={open}
@@ -265,6 +283,10 @@ export function Nav() {
                   key={item.href}
                   href={item.href}
                   data-cursor="link"
+                  aria-current={item.href === active ? "true" : undefined}
+                  // On press, not on click: closing freezes the menu as it was
+                  // last drawn, so the colour has to be there already.
+                  onPointerDown={() => setActive(item.href)}
                   onClick={() => setOpen(false)}
                   initial={reduce ? false : { y: 40, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -274,10 +296,8 @@ export function Nav() {
                   <span className="text-accent opacity-0 transition-opacity group-hover:opacity-100">
                     ⊹
                   </span>
-                  <span className="relative transition-colors group-hover:text-accent">
+                  <span className={cn("transition-colors group-hover:text-accent", item.href === active && "text-accent")}>
                     {item.label}
-                    {/* Hover: a thin white line sweeps under the link and goes */}
-                    <span aria-hidden className="nav-underline absolute inset-x-0 bottom-[0.06em] h-px bg-white" />
                   </span>
                 </motion.a>
               ))}

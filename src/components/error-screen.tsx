@@ -8,7 +8,7 @@ export function ErrorScreen({ retry }: { retry: () => void }) {
   return (
     <main data-theme="dark" className="full-screen flex flex-col items-center justify-center px-6 text-center">
       <h1 className="text-4xl font-medium tracking-tight md:text-6xl">{ui.errorTitle}</h1>
-      <p className="mt-6 text-base text-muted md:text-lg">{ui.errorText}</p>
+      <p className="mt-6 font-text text-base text-muted md:text-lg">{ui.errorText}</p>
       <button
         type="button"
         data-cursor="link"

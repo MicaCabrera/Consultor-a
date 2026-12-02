@@ -42,7 +42,7 @@ export function FinalCta({ locale }: { locale: Locale }) {
       <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center py-24 text-center md:py-28">
         <FadeHeading as="h2" lines={[finalCta.heading]} className="text-4xl md:text-6xl" />
         <Reveal delay={0.15}>
-          <p className="mt-6 text-base text-muted md:text-lg">{finalCta.description}</p>
+          <p className="mt-6 font-text text-base text-muted md:text-lg">{finalCta.description}</p>
         </Reveal>
         <Reveal delay={0.25} className="mt-10 flex w-full flex-col items-center gap-4 sm:w-auto sm:flex-row">
           <Button href={whatsappUrl(getChatScript(locale).wa.avanzar)} external className="w-full justify-center sm:w-auto">

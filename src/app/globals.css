@@ -22,6 +22,7 @@
   --color-muted-light: var(--muted-light);
   --color-accent: var(--accent);
   --font-sans: var(--font-dm-sans);
+  --font-text: var(--font-gentium), Georgia, serif;
 }
 
 html {
@@ -211,49 +212,6 @@ body {
 }
 
 /*
- * Curtain reveal (CurtainReveal, src/components/curtain-reveal.tsx): A scrolls
- * away above B, which stays still behind it until A is gone. vh first as the
- * fallback for browsers without svh.
- */
-.curtain-cover {
-  position: relative;
-  z-index: 10;
-}
-
-.curtain-cover > section {
-  min-height: 100vh;
-  min-height: 100svh;
-}
-
-.curtain-revealed {
-  position: sticky;
-  top: 0;
-  margin-top: -100vh;
-  margin-top: -100svh;
-}
-
-.curtain-spacer {
-  height: 100vh;
-  height: 100svh;
-}
-
-/* Reduced motion: one section after the other, as they were. */
-@media (prefers-reduced-motion: reduce) {
-  .curtain-cover > section {
-    min-height: 0;
-  }
-
-  .curtain-revealed {
-    position: static;
-    margin-top: 0;
-  }
-
-  .curtain-spacer {
-    display: none;
-  }
-}
-
-/*
  * Clipped curtain (ClipReveal): for a see-through section on top. The wrapper
  * starts where that section ends and clips to its own box; the revealed
  * section inside stays still, drawn only below that edge.
@@ -305,27 +263,6 @@ body {
 .intro-cover-extend {
   height: calc(100% + 100vh);
   height: calc(100% + 100svh);
-}
-
-/* Narrow: the paragraphs' box, one screen taller than what it adds (a
-   spacer, not padding: a sticky element only moves within the content box). */
-.intro-cover-extend-auto {
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
-}
-
-/* One screen of room for the cover, plus 30vh during which the paragraphs
-   stay put before «Especialidades» starts rising (same delay as on wide). */
-.intro-cover-spacer {
-  height: calc(100vh + 30vh);
-  height: calc(100svh + 30vh);
-}
-
-/* Sticks with its bottom on the bottom of the screen. */
-.intro-statement {
-  position: sticky;
-  top: calc(100vh - var(--statement-h, 0px));
-  top: calc(100svh - var(--statement-h, 0px));
 }
 
 /* At least one screen tall; vh first as the fallback for browsers without svh. */
